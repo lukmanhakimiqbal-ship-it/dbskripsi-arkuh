@@ -69,7 +69,7 @@ footer{padding:8px 0 32px;color:var(--mut);font-size:.85rem}
 
  <p id="info" aria-live="polite"></p>
  <table id="tbl" hidden>
-  <thead><tr><th>Alumni</th><th>Judul skripsi</th><th>Kajian</th><th>Lokasi</th><th>Ketersediaan</th></tr></thead>
+  <thead><tr><th>Alumni</th><th>Judul skripsi</th><th>Kajian</th><th>Lokasi</th><th>Pembimbing &amp; Penguji</th><th>Ketersediaan</th></tr></thead>
   <tbody id="body"></tbody>
  </table>
  <div id="empty" hidden>Tidak ada skripsi yang cocok. Ubah kata kunci atau klik Atur ulang.</div>
@@ -84,11 +84,12 @@ footer{padding:8px 0 32px;color:var(--mut);font-size:.85rem}
 <script src="data.js"></script>
 <script>
 (function(){
-const F=[['angkatan','Angkatan'],['tahun','Tahun terbit'],['prov','Provinsi'],['kab','Kabupaten/Kota'],['kec','Kecamatan'],['situs','Situs'],['tema','Tema kajian'],['objek','Objek kajian']];
-const MULTI={objek:1,situs:1,kec:1,kab:1,prov:1};
+const F=[['angkatan','Angkatan'],['tahun','Tahun terbit'],['prov','Provinsi'],['kab','Kabupaten/Kota'],['kec','Kecamatan'],['situs','Situs'],['tema','Tema kajian'],['objek','Objek kajian'],['pemb','Pembimbing'],['peng','Penguji']];
+const MULTI={objek:1,situs:1,kec:1,kab:1,prov:1,pemb:1,peng:1};
 const $=id=>document.getElementById(id);
 const e=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const D=(window.DATA||[]).map(r=>{
+ r.pemb=[r.pb1,r.pb2].filter(Boolean).join('; ');r.peng=[r.pg1,r.pg2].filter(Boolean).join('; ');
  r._v={};
  F.forEach(([k])=>{const x=r[k];r._v[k]=MULTI[k]?String(x||'').split(';').map(s=>s.trim()).filter(Boolean):(x===undefined||x===null||x===''?[]:[String(x).trim()])});
  r._q=((r.nama||'')+' '+(r.judul||'')+' '+(r.abstrak||'')).toLowerCase();
@@ -116,10 +117,12 @@ const row=r=>{
  const ln=a=>a.filter(Boolean).map(e).join('<br>');
  const lb=(t,v)=>v?t+': '+v:'';
  const dos=[lb('Hard file',r.hard),lb('Soft file',r.soft)];
+ const dsn=[lb('Pembimbing I',r.pb1),lb('Pembimbing II',r.pb2),lb('Penguji I',r.pg1),lb('Penguji II',r.pg2)];
  return `<tr><td data-l="Alumni"><b>${e(r.nama)}</b><br><span class="m">Angkatan ${e(r.angkatan)}</span></td>`+
  `<td data-l="Judul skripsi">${e(r.judul)}<br><span class="m">Terbit ${e(r.tahun)}</span>${r.abstrak?`<details><summary>Abstrak</summary><p>${e(r.abstrak)}</p></details>`:''}</td>`+
  `<td data-l="Kajian">${ln([r.tema,r.sub,r.objek])}</td>`+
  `<td data-l="Lokasi">${ln([lb('Situs',r.situs),lb('Kecamatan',r.kec),lb('Kabupaten',r.kab),lb('Provinsi',r.prov)])}</td>`+
+ `<td data-l="Pembimbing &amp; Penguji">${ln(dsn)}</td>`+
  `<td data-l="Ketersediaan">${ln(dos)}</td></tr>`;
 };
 function render(){
