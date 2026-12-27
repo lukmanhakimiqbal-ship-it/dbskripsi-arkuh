@@ -21,7 +21,8 @@ label{display:block;font-size:.8rem;font-weight:600;color:var(--mut)}
 select{width:100%;margin-top:3px;padding:8px;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:6px}
 #reset{grid-column:-2/-1;align-self:end;justify-self:end}
 .tools{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;margin:16px 0 10px}
-.ctrl{display:flex;flex-wrap:wrap;gap:10px 16px;margin-left:auto}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 16px}
+.bawah{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;margin:14px 0 18px}
 .ctrl label{display:flex;gap:8px;align-items:center}
 .ctrl select{width:auto;margin:0}
 button{font:inherit;font-weight:600;padding:8px 16px;color:var(--navy);background:#fff;border:1.5px solid var(--navy);border-radius:6px;cursor:pointer}
@@ -46,7 +47,7 @@ tr:nth-child(even) td{background:#fafbfd}
 .abox p{margin:6px 0 0;white-space:pre-line;font-size:.9rem}
 @media(prefers-reduced-motion:reduce){.abox,.abtn::before{transition:none}}
 #empty{padding:32px;text-align:center;background:#fff;border:1px dashed var(--line);border-radius:8px}
-#pg{display:flex;gap:14px;align-items:center;justify-content:center;margin:18px 0}
+#pg{display:flex;gap:14px;align-items:center;margin-left:auto}
 footer{padding:8px 0 32px;color:var(--mut);font-size:.85rem}
 @media(min-width:1100px){
  table{table-layout:fixed}
@@ -82,7 +83,6 @@ footer{padding:8px 0 32px;color:var(--mut);font-size:.85rem}
  </section>
 
  <div class="tools">
-  <p id="info" aria-live="polite"></p>
   <div class="ctrl">
    <label>Urutkan
     <select id="urut">
@@ -107,7 +107,10 @@ footer{padding:8px 0 32px;color:var(--mut);font-size:.85rem}
   <tbody id="body"></tbody>
  </table>
  <div id="empty" hidden>Tidak ada skripsi yang cocok. Ubah kata kunci atau klik Atur ulang.</div>
- <div id="pg"></div>
+ <div class="bawah">
+  <p id="info" aria-live="polite"></p>
+  <div id="pg"></div>
+ </div>
 </main>
 
 <footer><div class="w">
@@ -184,7 +187,7 @@ $('body').addEventListener('click',ev=>{
  if(buka){b.setAttribute('aria-expanded','true');box.classList.add('open');setTimeout(()=>b.closest('tr').scrollIntoView({block:'start',behavior:'smooth'}),320)}
 });
 $('reset').addEventListener('click',()=>{$('q').value='';F.forEach(([k])=>$('f_'+k).value='');update()});
-$('pg').addEventListener('click',ev=>{const p=ev.target.dataset.p;if(p){page=+p;render();$('info').scrollIntoView({behavior:'smooth'})}});
+$('pg').addEventListener('click',ev=>{const p=ev.target.dataset.p;if(p){page=+p;render();document.querySelector('.tools').scrollIntoView({behavior:'smooth'})}});
 if(!D.length)$('empty').textContent='Data belum dimuat. Pastikan file data.js berada di folder yang sama dengan index.html.';
 update();
 })();
