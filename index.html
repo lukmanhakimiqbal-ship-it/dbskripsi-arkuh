@@ -31,7 +31,16 @@ th{background:var(--navy);color:#fff;text-align:left;padding:10px 12px;font-size
 td{padding:11px 12px;border-top:1px solid var(--line);vertical-align:top}
 tr:nth-child(even) td{background:#fafbfd}
 .m{color:var(--mut);font-size:.85rem}
-details{margin-top:6px}summary{cursor:pointer;color:var(--navy);font-weight:600;font-size:.85rem}details p{margin:6px 0 0;white-space:pre-line;font-size:.9rem}
+.abtn{display:inline-flex;gap:6px;align-items:center;margin-top:6px;padding:0;border:0;background:none;color:var(--navy);font:inherit;font-weight:600;font-size:.85rem;cursor:pointer}
+.abtn:hover:not(:disabled){background:none;color:var(--red)}
+.abtn::before{content:"\25B8";transition:transform .25s}
+.abtn[aria-expanded=true]::before{transform:rotate(90deg)}
+.abox{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.abox.open{grid-template-rows:1fr}
+.abox>div{overflow:hidden;visibility:hidden;transition:visibility 0s .3s}
+.abox.open>div{visibility:visible;transition-delay:0s}
+.abox p{margin:6px 0 0;white-space:pre-line;font-size:.9rem}
+@media(prefers-reduced-motion:reduce){.abox,.abtn::before{transition:none}}
 #empty{padding:32px;text-align:center;background:#fff;border:1px dashed var(--line);border-radius:8px}
 #pg{display:flex;gap:14px;align-items:center;justify-content:center;margin:18px 0}
 footer{padding:8px 0 32px;color:var(--mut);font-size:.85rem}
@@ -121,13 +130,13 @@ function opts(){
   s.innerHTML='<option value="">Semua</option>'+a.map(v=>`<option${v===cur?' selected':''}>${e(v)}</option>`).join('');
  });
 }
-const row=r=>{
+const row=(r,i)=>{
  const ln=a=>a.filter(Boolean).map(e).join('<br>');
  const lb=(t,v)=>v?t+': '+v:'';
  const dos=[lb('Hard file',r.hard),lb('Soft file',r.soft)];
  const dsn=[lb('Pembimbing I',r.pb1),lb('Pembimbing II',r.pb2),lb('Penguji I',r.pg1),lb('Penguji II',r.pg2)];
  return `<tr><td data-l="Alumni"><b>${e(r.nama)}</b><br><span class="m">Angkatan ${e(r.angkatan)}</span></td>`+
- `<td data-l="Judul skripsi">${e(r.judul)}<br><span class="m">Terbit ${e(r.tahun)}</span>${r.abstrak?`<details><summary>Abstrak</summary><p>${e(r.abstrak)}</p></details>`:''}</td>`+
+ `<td data-l="Judul skripsi">${e(r.judul)}<br><span class="m">Terbit ${e(r.tahun)}</span>${r.abstrak?`<br><button type="button" class="abtn" aria-expanded="false" aria-controls="ab${i}">Abstrak</button><div class="abox" id="ab${i}"><div><p>${e(r.abstrak)}</p></div></div>`:''}</td>`+
  `<td data-l="Kajian">${ln([r.tema,r.sub,r.objek])}</td>`+
  `<td data-l="Lokasi">${ln([lb('Situs',r.situs),lb('Kecamatan',r.kec),lb('Kabupaten',r.kab),lb('Provinsi',r.prov)])}</td>`+
  `<td data-l="Pembimbing &amp; Penguji">${ln(dsn)}</td>`+
@@ -150,13 +159,13 @@ $('q').addEventListener('input',update);
 $('filters').addEventListener('change',update);
 $('urut').addEventListener('change',render);
 $('per').addEventListener('change',()=>{PER=+$('per').value;page=1;render()});
-// hanya satu abstrak terbuka: membuka satu otomatis menutup yang lain
-document.addEventListener('toggle',ev=>{
- const d=ev.target;
- if(!d.matches||!d.matches('#body details')||!d.open)return;
- document.querySelectorAll('#body details[open]').forEach(x=>{if(x!==d)x.open=false});
- d.scrollIntoView({block:'nearest',behavior:'smooth'});
-},true);
+// accordion abstrak: hanya satu terbuka; membuka satu menutup yang lain
+$('body').addEventListener('click',ev=>{
+ const b=ev.target.closest('.abtn');if(!b)return;
+ const box=$(b.getAttribute('aria-controls')),buka=b.getAttribute('aria-expanded')!=='true';
+ document.querySelectorAll('#body .abtn[aria-expanded=true]').forEach(x=>{x.setAttribute('aria-expanded','false');$(x.getAttribute('aria-controls')).classList.remove('open')});
+ if(buka){b.setAttribute('aria-expanded','true');box.classList.add('open');setTimeout(()=>box.scrollIntoView({block:'nearest',behavior:'smooth'}),320)}
+});
 $('reset').addEventListener('click',()=>{$('q').value='';F.forEach(([k])=>$('f_'+k).value='');update()});
 $('pg').addEventListener('click',ev=>{const p=ev.target.dataset.p;if(p){page=+p;render();$('info').scrollIntoView({behavior:'smooth'})}});
 if(!D.length)$('empty').textContent='Data belum dimuat. Pastikan file data.js berada di folder yang sama dengan index.html.';
