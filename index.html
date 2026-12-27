@@ -63,6 +63,14 @@ footer{padding:8px 0 32px;color:var(--mut);font-size:.85rem}
      <option value="angkatan">Angkatan</option>
     </select>
    </label>
+   <label>Baris per halaman
+    <select id="per">
+     <option value="10" selected>10</option>
+     <option value="25">25</option>
+     <option value="50">50</option>
+     <option value="100">100</option>
+    </select>
+   </label>
    <button id="reset" type="button">Atur ulang</button>
   </div>
  </section>
@@ -95,7 +103,7 @@ const D=(window.DATA||[]).map(r=>{
  r._q=((r.nama||'')+' '+(r.judul||'')+' '+(r.abstrak||'')).toLowerCase();
  return r;
 });
-const PER=20;let page=1;
+let PER=10,page=1;
 $('filters').innerHTML=F.map(([k,l])=>`<label>${l}<select id="f_${k}"></select></label>`).join('');
 if(window.DATA_UPDATED)$('upd').textContent='Data diperbarui: '+window.DATA_UPDATED+'.';
 
@@ -141,6 +149,14 @@ const update=()=>{page=1;opts();render()};
 $('q').addEventListener('input',update);
 $('filters').addEventListener('change',update);
 $('urut').addEventListener('change',render);
+$('per').addEventListener('change',()=>{PER=+$('per').value;page=1;render()});
+// hanya satu abstrak terbuka: membuka satu otomatis menutup yang lain
+document.addEventListener('toggle',ev=>{
+ const d=ev.target;
+ if(!d.matches||!d.matches('#body details')||!d.open)return;
+ document.querySelectorAll('#body details[open]').forEach(x=>{if(x!==d)x.open=false});
+ d.scrollIntoView({block:'nearest',behavior:'smooth'});
+},true);
 $('reset').addEventListener('click',()=>{$('q').value='';F.forEach(([k])=>$('f_'+k).value='');update()});
 $('pg').addEventListener('click',ev=>{const p=ev.target.dataset.p;if(p){page=+p;render();$('info').scrollIntoView({behavior:'smooth'})}});
 if(!D.length)$('empty').textContent='Data belum dimuat. Pastikan file data.js berada di folder yang sama dengan index.html.';
