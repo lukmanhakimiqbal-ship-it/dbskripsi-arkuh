@@ -29,6 +29,7 @@ button:disabled{opacity:.4;cursor:default}
 table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}
 th{background:var(--navy);color:#fff;text-align:left;padding:10px 12px;font-size:.85rem}
 td{padding:11px 12px;border-top:1px solid var(--line);vertical-align:top}
+tr{scroll-margin-top:12px}
 tr:nth-child(even) td{background:#fafbfd}
 .m{color:var(--mut);font-size:.85rem}
 .abtn{display:inline-flex;gap:6px;align-items:center;margin-top:6px;padding:0;border:0;background:none;color:var(--navy);font:inherit;font-weight:600;font-size:.85rem;cursor:pointer}
@@ -164,7 +165,7 @@ $('body').addEventListener('click',ev=>{
  const b=ev.target.closest('.abtn');if(!b)return;
  const box=$(b.getAttribute('aria-controls')),buka=b.getAttribute('aria-expanded')!=='true';
  document.querySelectorAll('#body .abtn[aria-expanded=true]').forEach(x=>{x.setAttribute('aria-expanded','false');$(x.getAttribute('aria-controls')).classList.remove('open')});
- if(buka){b.setAttribute('aria-expanded','true');box.classList.add('open');setTimeout(()=>box.scrollIntoView({block:'nearest',behavior:'smooth'}),320)}
+ if(buka){b.setAttribute('aria-expanded','true');box.classList.add('open');setTimeout(()=>b.closest('tr').scrollIntoView({block:'start',behavior:'smooth'}),320)}
 });
 $('reset').addEventListener('click',()=>{$('q').value='';F.forEach(([k])=>$('f_'+k).value='');update()});
 $('pg').addEventListener('click',ev=>{const p=ev.target.dataset.p;if(p){page=+p;render();$('info').scrollIntoView({behavior:'smooth'})}});
