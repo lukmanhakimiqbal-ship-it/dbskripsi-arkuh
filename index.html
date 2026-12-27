@@ -19,13 +19,16 @@ header p{margin:0;opacity:.92}
 #filters{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-top:14px}
 label{display:block;font-size:.8rem;font-weight:600;color:var(--mut)}
 select{width:100%;margin-top:3px;padding:8px;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:6px}
-.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-top:14px}
-.bar label{min-width:180px}
+#reset{grid-column:-2/-1;align-self:end;justify-self:end}
+.tools{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;margin:16px 0 10px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 16px;margin-left:auto}
+.ctrl label{display:flex;gap:8px;align-items:center}
+.ctrl select{width:auto;margin:0}
 button{font:inherit;font-weight:600;padding:8px 16px;color:var(--navy);background:#fff;border:1.5px solid var(--navy);border-radius:6px;cursor:pointer}
 button:hover:not(:disabled){background:var(--navy);color:#fff}
 button:disabled{opacity:.4;cursor:default}
 :focus-visible{outline:3px solid #f2a900;outline-offset:2px}
-#info{margin:18px 0 8px;color:var(--mut);font-size:.9rem}
+#info{margin:0;color:var(--mut);font-size:.9rem}
 table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}
 th{background:var(--navy);color:#fff;text-align:left;padding:10px 12px;font-size:.85rem}
 td{padding:11px 12px;border-top:1px solid var(--line);vertical-align:top}
@@ -76,7 +79,11 @@ footer{padding:8px 0 32px;color:var(--mut);font-size:.85rem}
  <section class="panel">
   <input id="q" type="search" placeholder="Cari nama, judul, atau abstrak" aria-label="Cari nama, judul, atau abstrak" autocomplete="off">
   <div id="filters"></div>
-  <div class="bar">
+ </section>
+
+ <div class="tools">
+  <p id="info" aria-live="polite"></p>
+  <div class="ctrl">
    <label>Urutkan
     <select id="urut">
      <option value="baru">Tahun terbit terbaru</option>
@@ -93,11 +100,8 @@ footer{padding:8px 0 32px;color:var(--mut);font-size:.85rem}
      <option value="100">100</option>
     </select>
    </label>
-   <button id="reset" type="button">Atur ulang</button>
   </div>
- </section>
-
- <p id="info" aria-live="polite"></p>
+ </div>
  <table id="tbl" hidden>
   <thead><tr><th>Alumni</th><th>Judul skripsi</th><th>Kajian</th><th>Lokasi</th><th>Pembimbing &amp; Penguji</th><th>Ketersediaan</th></tr></thead>
   <tbody id="body"></tbody>
@@ -126,7 +130,7 @@ const D=(window.DATA||[]).map(r=>{
  return r;
 });
 let PER=10,page=1;
-$('filters').innerHTML=F.map(([k,l])=>`<label>${l}<select id="f_${k}"></select></label>`).join('');
+$('filters').innerHTML=F.map(([k,l])=>`<label>${l}<select id="f_${k}"></select></label>`).join('')+'<button id="reset" type="button">Atur ulang</button>';
 if(window.DATA_UPDATED)$('upd').textContent='Data diperbarui: '+window.DATA_UPDATED+'.';
 
 const match=(r,skip)=>{
