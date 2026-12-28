@@ -27,13 +27,15 @@ header p{margin:0;opacity:.92}
 #filters{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-top:14px}
 label{display:block;font-size:.8rem;font-weight:600;color:var(--mut)}
 select{width:100%;margin-top:3px;padding:8px;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:6px}
-.bar{display:flex;justify-content:flex-end;margin-top:14px}
+.rst{align-self:end}
+.rst button{width:100%;padding:9px 16px}
 button{font:inherit;font-weight:600;padding:8px 16px;color:var(--navy);background:#fff;border:1.5px solid var(--navy);border-radius:6px;cursor:pointer}
 button:hover:not(:disabled){background:var(--navy);color:#fff}
 button:disabled{opacity:.4;cursor:default}
 :focus-visible{outline:3px solid #f2a900;outline-offset:2px}
-.toolbar{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;margin:18px 0 8px}
-#info{margin:0;color:var(--mut);font-size:.9rem}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:flex-start;margin:18px 0 8px}
+#info{margin:12px 0 0;color:var(--mut);font-size:.9rem}
+#info:empty{display:none}
 .ctrl{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
 .ctrl label{display:flex;align-items:center;gap:8px;font-size:.85rem}
 .ctrl select{width:auto;margin:0;padding:6px 8px}
@@ -102,13 +104,9 @@ footer{padding:8px 0 32px;color:var(--mut);font-size:.85rem}
  <section class="panel">
   <input id="q" type="search" placeholder="Cari nama, judul, atau abstrak" aria-label="Cari nama, judul, atau abstrak" autocomplete="off">
   <div id="filters"></div>
-  <div class="bar">
-   <button id="reset" type="button">Atur ulang</button>
-  </div>
  </section>
 
  <div class="toolbar">
-  <p id="info" aria-live="polite"></p>
   <div class="ctrl">
    <label>Urutkan
     <select id="urut">
@@ -133,6 +131,7 @@ footer{padding:8px 0 32px;color:var(--mut);font-size:.85rem}
   <tbody id="body"></tbody>
  </table>
  <div id="empty" hidden>Tidak ada skripsi yang cocok. Ubah kata kunci atau klik Atur ulang.</div>
+ <p id="info" aria-live="polite"></p>
  <div id="pg"></div>
 </main>
 
@@ -161,7 +160,7 @@ const D=(window.DATA||[]).map(r=>{
  return r;
 });
 let PER=10,page=1;
-$('filters').innerHTML=F.map(([k,l])=>`<label>${l}<select id="f_${k}"></select></label>`).join('');
+$('filters').innerHTML=F.map(([k,l])=>`<label>${l}<select id="f_${k}"></select></label>`).join('')+'<div class="rst"><button id="reset" type="button">Atur ulang</button></div>';
 if(window.DATA_UPDATED)$('upd').textContent='Data diperbarui: '+window.DATA_UPDATED+'.';
 
 const match=(r,skip)=>{
@@ -215,7 +214,7 @@ $('body').addEventListener('click',ev=>{
  if(buka){b.setAttribute('aria-expanded','true');box.classList.add('open');setTimeout(()=>b.closest('tr').scrollIntoView({block:'start',behavior:'smooth'}),320)}
 });
 $('reset').addEventListener('click',()=>{$('q').value='';F.forEach(([k])=>$('f_'+k).value='');update()});
-$('pg').addEventListener('click',ev=>{const p=ev.target.dataset.p;if(p){page=+p;render();$('info').scrollIntoView({behavior:'smooth'})}});
+$('pg').addEventListener('click',ev=>{const p=ev.target.dataset.p;if(p){page=+p;render();document.querySelector('.toolbar').scrollIntoView({behavior:'smooth'})}});
 // tombol kembali ke atas: muncul setelah halaman digulir ke bawah
 const up=$('top'),cek=()=>up.classList.toggle('show',window.scrollY>300);
 window.addEventListener('scroll',cek,{passive:true});cek();
