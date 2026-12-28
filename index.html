@@ -52,6 +52,10 @@ tr:nth-child(even) td{background:#fafbfd}
 @media(prefers-reduced-motion:reduce){.abox,.abtn::before{transition:none}}
 #empty{padding:32px;text-align:center;background:#fff;border:1px dashed var(--line);border-radius:8px}
 #pg{display:flex;gap:14px;align-items:center;justify-content:center;margin:18px 0}
+#top{position:fixed;right:20px;bottom:20px;z-index:50;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,0,0,.3);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,visibility 0s .25s}
+#top.show{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+#top svg{width:22px;height:22px}
+@media(prefers-reduced-motion:reduce){#top{transition:none}}
 footer{padding:8px 0 32px;color:var(--mut);font-size:.85rem}
 .kredit{margin:6px 0 0}
 @media(min-width:1100px){
@@ -130,6 +134,10 @@ footer{padding:8px 0 32px;color:var(--mut);font-size:.85rem}
  <p class="kredit">Database ini dirancang dan dikembangkan oleh Lukman Hakim, S.S. | Laboratorium Arkeologi, Fakultas Ilmu Budaya Unhas. Copyright 2026.</p>
 </div></footer>
 
+<button id="top" type="button" aria-label="Kembali ke atas halaman" title="Kembali ke atas">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
 <script src="data.js"></script>
 <script>
 (function(){
@@ -200,6 +208,10 @@ $('body').addEventListener('click',ev=>{
 });
 $('reset').addEventListener('click',()=>{$('q').value='';F.forEach(([k])=>$('f_'+k).value='');update()});
 $('pg').addEventListener('click',ev=>{const p=ev.target.dataset.p;if(p){page=+p;render();$('info').scrollIntoView({behavior:'smooth'})}});
+// tombol kembali ke atas: muncul setelah halaman digulir ke bawah
+const up=$('top'),cek=()=>up.classList.toggle('show',window.scrollY>300);
+window.addEventListener('scroll',cek,{passive:true});cek();
+up.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
 if(!D.length)$('empty').textContent='Data belum dimuat. Pastikan file data.js berada di folder yang sama dengan index.html.';
 update();
 })();
