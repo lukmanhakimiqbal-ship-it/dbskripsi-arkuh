@@ -226,6 +226,8 @@ function opts(){
   s.innerHTML='<option value="">Semua</option>'+a.map(v=>`<option${v===cur?' selected':''}>${e(v)}</option>`).join('');
  });
 }
+// soft file dianggap tersedia jika kolomnya terisi dan bukan "Tidak ...", "Belum ...", atau "-"
+const adaSoft=v=>{const x=String(v==null?'':v).trim();return x!==''&&!/^(tidak|belum|kosong|-|–|0$)/i.test(x)};
 const row=(r,i)=>{
  const ln=a=>a.filter(Boolean).map(e).join('<br>');
  const lb=(t,v)=>v?t+': '+v:'';
@@ -236,7 +238,7 @@ const row=(r,i)=>{
  `<td data-l="Kajian">${ln([r.tema,r.sub,r.objek])}</td>`+
  `<td data-l="Lokasi">${ln([lb('Situs',r.situs),lb('Kecamatan',r.kec),lb('Kabupaten',r.kab),lb('Provinsi',r.prov)])}</td>`+
  `<td data-l="Pembimbing &amp; Penguji">${ln(dsn)}</td>`+
- `<td data-l="Ketersediaan">${ln(dos)}<br><button type="button" class="abtn2" data-ajukan="${e(r.judul+' ('+r.nama+', '+r.tahun+')')}">Ajukan akses</button></td></tr>`;
+ `<td data-l="Ketersediaan">${ln(dos)}${adaSoft(r.soft)?`<br><button type="button" class="abtn2" data-ajukan="${e(r.judul+' ('+r.nama+', '+r.tahun+')')}">Ajukan akses</button>`:''}</td></tr>`;
 };
 function render(){
  const u=$('urut').value,nm=(x,y)=>String(x.nama).localeCompare(y.nama,'id');
