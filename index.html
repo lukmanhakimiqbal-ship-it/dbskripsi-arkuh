@@ -54,6 +54,7 @@ tr:nth-child(even) td{background:#fafbfd}
 .abtn:hover:not(:disabled){background:none;color:var(--red)}
 .abtn::before{content:"\25B8";transition:transform .25s}
 .abtn[aria-expanded=true]::before{transform:rotate(90deg)}
+.abtn2{margin-top:8px;padding:5px 10px;font-size:.8rem}
 .abox{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
 .abox.open{grid-template-rows:1fr}
 .abox>div{overflow:hidden;visibility:hidden;transition:visibility 0s .3s}
@@ -66,6 +67,17 @@ tr:nth-child(even) td{background:#fafbfd}
 #top.show{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 #top svg{width:22px;height:22px}
 @media(prefers-reduced-motion:reduce){#top{transition:none}}
+.ajukan{margin-left:auto;background:var(--red);border-color:var(--red);color:#fff}
+dialog{width:min(560px,calc(100% - 24px));max-height:90vh;padding:20px;border:1px solid var(--line);border-top:5px solid var(--red);border-radius:10px;color:var(--ink)}
+dialog::backdrop{background:rgba(15,26,92,.55)}
+dialog h2{margin:0 0 4px;font-size:1.25rem}
+dialog label{margin-top:12px}
+dialog input:not([type=checkbox]),dialog textarea{display:block;width:100%;margin-top:3px;padding:9px;font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:6px}
+dialog .cek{display:flex;gap:8px;align-items:flex-start}
+dialog .cek input{margin-top:3px}
+.aksi{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:16px}
+#fstat{margin:10px 0 0;font-size:.9rem}
+#hasil{display:block;width:100%;margin-top:8px}
 footer{padding:8px 0 32px;color:var(--mut);font-size:.85rem}
 .kredit{margin:6px 0 0}
 @media(min-width:1100px){
@@ -130,6 +142,7 @@ footer{padding:8px 0 32px;color:var(--mut);font-size:.85rem}
     </select>
    </label>
   </div>
+  <button type="button" class="ajukan" data-ajukan>Ajukan akses skripsi</button>
  </div>
  <table id="tbl" hidden>
   <thead><tr><th>Alumni</th><th>Judul skripsi</th><th>Kajian</th><th>Lokasi</th><th>Pembimbing &amp; Penguji</th><th>Ketersediaan</th></tr></thead>
@@ -145,6 +158,25 @@ footer{padding:8px 0 32px;color:var(--mut);font-size:.85rem}
  <span id="upd"></span>
  <p class="kredit">Database ini dirancang dan dikembangkan oleh Lukman Hakim, S.S. | Laboratorium Arkeologi, Fakultas Ilmu Budaya Unhas. Copyright 2026.</p>
 </div></footer>
+
+<dialog id="dlg" aria-labelledby="djudul">
+ <form id="form">
+  <h2 id="djudul">Permohonan akses skripsi</h2>
+  <p class="m">Semua kolom wajib diisi.</p>
+  <label>Nama lengkap<input name="nama" required autocomplete="name"></label>
+  <label>NIM / asal instansi<input name="instansi" required></label>
+  <label>Email atau nomor WhatsApp<input name="kontak" required></label>
+  <label>Judul skripsi yang diminta<textarea name="judul" rows="3" required></textarea></label>
+  <label>Tujuan penggunaan<textarea name="tujuan" rows="3" required></textarea></label>
+  <label class="cek"><input type="checkbox" required> Saya hanya akan memakai skripsi ini untuk keperluan akademik dan mencantumkan sumbernya.</label>
+  <p id="fstat" role="status"></p>
+  <textarea id="hasil" rows="8" readonly hidden aria-label="Teks permohonan"></textarea>
+  <div class="aksi">
+   <button type="button" id="tutup">Tutup</button>
+   <button type="submit" id="kirim">Salin teks permohonan</button>
+  </div>
+ </form>
+</dialog>
 
 <button id="top" type="button" aria-label="Kembali ke atas halaman" title="Kembali ke atas">
  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
@@ -192,7 +224,7 @@ const row=(r,i)=>{
  `<td data-l="Kajian">${ln([r.tema,r.sub,r.objek])}</td>`+
  `<td data-l="Lokasi">${ln([lb('Situs',r.situs),lb('Kecamatan',r.kec),lb('Kabupaten',r.kab),lb('Provinsi',r.prov)])}</td>`+
  `<td data-l="Pembimbing &amp; Penguji">${ln(dsn)}</td>`+
- `<td data-l="Ketersediaan">${ln(dos)}</td></tr>`;
+ `<td data-l="Ketersediaan">${ln(dos)}<br><button type="button" class="abtn2" data-ajukan="${e(r.judul+' ('+r.nama+', '+r.tahun+')')}">Ajukan akses</button></td></tr>`;
 };
 function render(){
  const u=$('urut').value,nm=(x,y)=>String(x.nama).localeCompare(y.nama,'id');
@@ -224,6 +256,28 @@ $('pg').addEventListener('click',ev=>{const p=ev.target.dataset.p;if(p){page=+p;
 const up=$('top'),cek=()=>up.classList.toggle('show',window.scrollY>300);
 window.addEventListener('scroll',cek,{passive:true});cek();
 up.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
+// pengajuan akses: isi salah satu tujuan di bawah
+const TUJUAN={wa:'',email:''}; // contoh: wa:'6281234567890', email:'lab@contoh.ac.id'
+const dlg=$('dlg'),form=$('form');
+if(TUJUAN.wa)$('kirim').textContent='Kirim lewat WhatsApp';
+else if(TUJUAN.email)$('kirim').textContent='Kirim lewat email';
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-ajukan]');if(!b)return;
+ form.reset();$('fstat').textContent='';$('hasil').hidden=true;
+ form.elements.judul.value=b.dataset.ajukan;
+ dlg.showModal();
+});
+$('tutup').addEventListener('click',()=>dlg.close());
+form.addEventListener('submit',ev=>{
+ ev.preventDefault();
+ const v=n=>form.elements[n].value.trim();
+ const teks=`Permohonan akses skripsi\n\nNama: ${v('nama')}\nNIM/Instansi: ${v('instansi')}\nKontak: ${v('kontak')}\nJudul skripsi: ${v('judul')}\nTujuan: ${v('tujuan')}\n\nSaya hanya akan memakai skripsi ini untuk keperluan akademik dan mencantumkan sumbernya.`;
+ const manual=()=>{const h=$('hasil');h.value=teks;h.hidden=false;h.select()};
+ if(TUJUAN.wa){window.open('https://wa.me/'+TUJUAN.wa+'?text='+encodeURIComponent(teks),'_blank','noopener');$('fstat').textContent='Lanjutkan dengan menekan Kirim di WhatsApp.'}
+ else if(TUJUAN.email){location.href='mailto:'+TUJUAN.email+'?subject='+encodeURIComponent('Permohonan akses skripsi')+'&body='+encodeURIComponent(teks);$('fstat').textContent='Lanjutkan dengan mengirim email yang terbuka. Jika tidak terbuka, salin teks di bawah.';manual()}
+ else{const gagal=()=>{manual();$('fstat').textContent='Salin teks di bawah, lalu kirim ke pengelola laboratorium.'};
+  navigator.clipboard?navigator.clipboard.writeText(teks).then(()=>{$('fstat').textContent='Teks tersalin. Kirimkan ke pengelola laboratorium.'},gagal):gagal()}
+});
 if(!D.length)$('empty').textContent='Data belum dimuat. Pastikan file data.js berada di folder yang sama dengan index.html.';
 update();
 })();
