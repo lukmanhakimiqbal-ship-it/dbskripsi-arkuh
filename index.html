@@ -11,7 +11,11 @@
 *{box-sizing:border-box}
 body{margin:0;font:15px/1.5 Inter,system-ui,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
 .w{max-width:1400px;margin:0 auto;padding:0 12px}
-header{background:var(--red);color:#fff;padding:28px 0 64px}
+header{position:relative;overflow:hidden;background:var(--red);color:#fff;padding:28px 0 64px}
+header .w{position:relative}
+/* gambar transparan di sisi kanan header: unggah file header-bg.png ke repositori */
+header::before{content:"";position:absolute;top:0;bottom:0;right:0;width:50%;background:url("header-bg.png") no-repeat right center/contain;opacity:.4;pointer-events:none}
+@media(max-width:760px){header::before{width:70%;opacity:.2}}
 .crumb ol{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:6px;font-size:.85rem}
 .crumb li+li::before{content:"\203A";margin-right:6px;opacity:.75}
 .crumb a{color:#fff;text-decoration:underline;text-underline-offset:2px}
