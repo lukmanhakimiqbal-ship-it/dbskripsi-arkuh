@@ -82,6 +82,7 @@ dialog .cek input{margin-top:3px}
 .aksi{justify-content:space-between!important;align-items:center}
 #fstat{margin:10px 0 0;font-size:.9rem}
 #hasil{display:block;width:100%;margin-top:8px}
+#hasil[hidden]{display:none}
 footer{padding:8px 0 32px;color:var(--mut);font-size:.85rem}
 .kredit{margin:6px 0 0}
 @media(min-width:1100px){
@@ -268,7 +269,7 @@ const up=$('top'),cek=()=>up.classList.toggle('show',window.scrollY>300);
 window.addEventListener('scroll',cek,{passive:true});cek();
 up.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
 // pengajuan akses: tujuan pengiriman
-const TUJUAN={wa:'6281141077779',email:'arkeologifib@unhas.ac.id'};
+const TUJUAN={wa:'6285255753604',email:'lukmanhakim.iqbal@gmail.com'};
 const dlg=$('dlg'),form=$('form');
 document.addEventListener('click',ev=>{
  const b=ev.target.closest('[data-ajukan]');if(!b)return;
