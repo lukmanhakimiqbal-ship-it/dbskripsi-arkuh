@@ -11,7 +11,12 @@
 *{box-sizing:border-box}
 body{margin:0;font:15px/1.5 Inter,system-ui,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
 .w{max-width:1400px;margin:0 auto;padding:0 12px}
-header{background:var(--red);color:#fff;padding:28px 0 64px}
+header{position:relative;overflow:hidden;background:var(--red);color:#fff;padding:28px 0 64px}
+header .w{position:relative}
+/* gambar di sisi kanan header (file header-bg.png), transparansi 75% */
+header::before{content:"";position:absolute;top:0;right:-3%;width:min(40%,540px);height:100%;background:url("header-bg.png") no-repeat right top/100% auto;opacity:.75;pointer-events:none}
+@media(max-width:900px){header::before{width:min(46%,420px);opacity:.4}}
+@media(max-width:560px){header::before{width:60%;opacity:.22}}
 .crumb ol{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:6px;font-size:.85rem}
 .crumb li+li::before{content:"\203A";margin-right:6px;opacity:.75}
 .crumb a{color:#fff;text-decoration:underline;text-underline-offset:2px}
@@ -22,7 +27,7 @@ header{background:var(--red);color:#fff;padding:28px 0 64px}
 @media(max-width:560px){.logo{height:56px}.brand{gap:12px}}
 h1{margin:0 0 4px;font-size:clamp(1.4rem,3vw,2rem);font-weight:800;line-height:1.2}
 header p{margin:0;opacity:.92}
-.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:-40px;box-shadow:0 2px 12px rgba(15,26,92,.1)}
+.panel{position:relative;z-index:2;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:-40px;box-shadow:0 2px 12px rgba(15,26,92,.1)}
 #q{width:100%;padding:13px 14px;font:inherit;font-size:1.05rem;border:2px solid var(--navy);border-radius:8px}
 #filters{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-top:14px}
 label{display:block;font-size:.8rem;font-weight:600;color:var(--mut)}
