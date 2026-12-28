@@ -269,7 +269,7 @@ const up=$('top'),cek=()=>up.classList.toggle('show',window.scrollY>300);
 window.addEventListener('scroll',cek,{passive:true});cek();
 up.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
 // pengajuan akses: tujuan pengiriman
-const TUJUAN={wa:'6285255753604',email:'lukmanhakim.iqbal@gmail.com'};
+const TUJUAN={wa:'6281141077779',email:'arkeologifib@unhas.ac.id'};
 const dlg=$('dlg'),form=$('form');
 document.addEventListener('click',ev=>{
  const b=ev.target.closest('[data-ajukan]');if(!b)return;
@@ -289,8 +289,11 @@ form.addEventListener('submit',ev=>{
   $('fstat').textContent='Tekan Kirim di WhatsApp untuk menyelesaikan permohonan.';
  }else{
   manual();
-  location.href='mailto:'+TUJUAN.email+'?subject='+encodeURIComponent('Permohonan akses skripsi')+'&body='+encodeURIComponent(teks.replace(/\n/g,'\r\n'));
-  $('fstat').textContent='Kirim email yang terbuka. Jika tidak terbuka, salin teks di bawah dan kirim ke '+TUJUAN.email+'.';
+  const sub=encodeURIComponent('Permohonan akses skripsi'),isi=encodeURIComponent(teks.replace(/\n/g,'\r\n'));
+  // ponsel: aplikasi email; komputer: Gmail di browser
+  if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent))location.href='mailto:'+TUJUAN.email+'?subject='+sub+'&body='+isi;
+  else window.open('https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(TUJUAN.email)+'&su='+sub+'&body='+isi,'_blank','noopener');
+  $('fstat').textContent='Tekan Kirim di email yang terbuka. Jika tidak terbuka, salin teks di bawah dan kirim ke '+TUJUAN.email+'.';
  }
 });
 if(!D.length)$('empty').textContent='Data belum dimuat. Pastikan file data.js berada di folder yang sama dengan index.html.';
