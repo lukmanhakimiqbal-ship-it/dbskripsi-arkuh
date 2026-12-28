@@ -17,6 +17,9 @@ header{background:var(--red);color:#fff;padding:28px 0 64px}
 .crumb a{color:#fff;text-decoration:underline;text-underline-offset:2px}
 .crumb a:hover{text-decoration:none}
 .crumb [aria-current]{font-weight:600}
+.brand{display:flex;align-items:center;gap:16px}
+.logo{height:76px;width:auto;flex:none;filter:drop-shadow(0 1px 3px rgba(0,0,0,.35))}
+@media(max-width:560px){.logo{height:56px}.brand{gap:12px}}
 h1{margin:0 0 4px;font-size:clamp(1.4rem,3vw,2rem);font-weight:800;line-height:1.2}
 header p{margin:0;opacity:.92}
 .panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:-40px;box-shadow:0 2px 12px rgba(15,26,92,.1)}
@@ -86,8 +89,13 @@ footer{padding:8px 0 32px;color:var(--mut);font-size:.85rem}
   <li><a href="https://prodi.unhas.ac.id/sarjana-arkeologi/page/show/id/87">Lab Arkeologi</a></li>
   <li aria-current="page">DB Skripsi</li>
  </ol></nav>
- <h1>Database Skripsi Alumni</h1>
- <p>Program Studi Sarjana Arkeologi, Universitas Hasanuddin</p>
+ <div class="brand">
+  <img class="logo" src="unhas.png" alt="Logo Universitas Hasanuddin" onerror="this.onerror=null;this.src='https://prodi.unhas.ac.id/unhas.png'">
+  <div>
+   <h1>Database Skripsi Alumni</h1>
+   <p>Program Studi Sarjana Arkeologi, Universitas Hasanuddin</p>
+  </div>
+ </div>
 </div></header>
 
 <main class="w">
