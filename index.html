@@ -197,8 +197,8 @@ footer{padding:8px 0 32px;color:var(--mut);font-size:.85rem}
 <script src="data.js"></script>
 <script>
 (function(){
-const F=[['angkatan','Angkatan'],['tahun','Tahun terbit'],['prov','Provinsi'],['kab','Kabupaten/Kota'],['kec','Kecamatan'],['situs','Situs'],['tema','Tema kajian'],['objek','Objek kajian'],['pemb','Pembimbing'],['peng','Penguji']];
-const MULTI={objek:1,situs:1,kec:1,kab:1,prov:1,pemb:1,peng:1};
+const F=[['angkatan','Angkatan'],['tahun','Tahun terbit'],['prov','Provinsi'],['kab','Kabupaten/Kota'],['kec','Kecamatan'],['situs','Situs'],['tema','Tema kajian'],['sub','Sub tema kajian'],['objek','Objek kajian'],['pemb','Pembimbing'],['peng','Penguji']];
+const MULTI={sub:1,objek:1,situs:1,kec:1,kab:1,prov:1,pemb:1,peng:1};
 const $=id=>document.getElementById(id);
 const e=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const D=(window.DATA||[]).map(r=>{
