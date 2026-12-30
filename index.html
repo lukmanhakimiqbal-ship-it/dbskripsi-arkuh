@@ -28,7 +28,8 @@ header::before{content:"";position:absolute;top:0;right:-3%;width:min(40%,540px)
 h1{margin:0 0 4px;font-size:clamp(1.4rem,3vw,2rem);font-weight:800;line-height:1.2}
 header p{margin:0;opacity:.92}
 .panel{position:relative;z-index:2;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:-40px;box-shadow:0 2px 12px rgba(15,26,92,.1)}
-#q{width:100%;padding:13px 14px;font:inherit;font-size:1.05rem;border:2px solid var(--navy);border-radius:8px}
+#q{width:100%;padding:14px 15px;font:inherit;font-size:1.05rem;border:1px solid var(--line);border-radius:8px}
+#q.on{padding:13px 14px;border:2px solid var(--navy);background:#eef1fb}
 #filters{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-top:14px}
 label{display:block;font-size:.8rem;font-weight:600;color:var(--mut)}
 label.on{color:var(--navy)}
@@ -255,7 +256,7 @@ function render(){
  $('tbl').hidden=!n;$('empty').hidden=n>0;
  $('pg').innerHTML=pages>1?`<button ${page<2?'disabled':''} data-p="${page-1}">Sebelumnya</button><span>Halaman ${page} dari ${pages}</span><button ${page>=pages?'disabled':''} data-p="${page+1}">Berikutnya</button>`:'';
 }
-const update=()=>{page=1;opts();render()};
+const update=()=>{page=1;$('q').classList.toggle('on',$('q').value.trim()!=='');opts();render()};
 $('q').addEventListener('input',update);
 $('filters').addEventListener('change',update);
 $('urut').addEventListener('change',render);
